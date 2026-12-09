@@ -1,0 +1,12 @@
+# VS Code extensions.
+# One extension id per line. Lines that start with # are ignored.
+# Install all of them: code --install-extension <id> for each line.
+
+ms-python.python
+ms-python.vscode-pylance
+charliermarsh.ruff
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
+eamodio.gitlens
+editorconfig.editorconfig
+ms-azuretools.vscode-docker

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests on macOS
+    runs-on: macos-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Show the runner versions
+        run: |
+          sw_vers
+          uname -m
+
+      - name: Install test tools
+        run: brew install shellcheck
+
+      - name: Run the tests
+        run: ./scripts/run-all-tests.sh
+
+  secrets:
+    name: Secret scan
+    runs-on: macos-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install gitleaks
+        run: brew install gitleaks
+
+      - name: Scan for secrets
+        run: gitleaks detect --source . --redact --no-banner --verbose

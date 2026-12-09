@@ -1,0 +1,38 @@
+# Git configuration template.
+#
+# Copy this file to ~/.gitconfig and fill in the two placeholders.
+# The installer asks for your name and email instead, and writes them with
+# git config --global. Use whichever way you prefer, not both.
+#
+# Never commit a filled in copy of this file. It holds personal information.
+
+[user]
+	name = YOUR_NAME
+	email = you@example.com
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = false
+
+[core]
+	excludesFile = ~/.gitignore_global
+	autocrlf = input
+
+[credential]
+	helper = osxkeychain
+
+[color]
+	ui = auto
+
+[alias]
+	st = status
+	co = checkout
+	br = branch
+	lg = log --oneline --graph --decorate
+	last = log -1 HEAD
+	unstage = reset HEAD --
+
+[help]
+	autocorrect = 10

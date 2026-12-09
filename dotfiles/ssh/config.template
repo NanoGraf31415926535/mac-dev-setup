@@ -1,0 +1,24 @@
+# SSH client configuration template.
+#
+# Copy this file to ~/.ssh/config and set the permissions:
+#   chmod 600 ~/.ssh/config
+#
+# Replace YOUR_NAME and the key path if yours is different.
+# Never commit a filled in copy of this file.
+
+Host github.com
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/id_ed25519
+	AddKeysToAgent yes
+	UseKeychain yes
+
+# A second account on the same host. The Host name is yours to choose, and
+# you use it in place of github.com: git clone git@github-work:OWNER/REPO.git
+#
+# Host github-work
+# 	HostName github.com
+# 	User git
+# 	IdentityFile ~/.ssh/id_ed25519_work
+# 	AddKeysToAgent yes
+# 	UseKeychain yes

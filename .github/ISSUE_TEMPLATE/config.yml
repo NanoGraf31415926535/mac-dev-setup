@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The macOS Terminal Handbook
+    url: https://github.com/NanoGraf31415926535/mac-terminal-handbook
+    about: A reference for the commands used in this repository.

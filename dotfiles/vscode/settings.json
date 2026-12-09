@@ -1,0 +1,22 @@
+{
+  "editor.formatOnSave": true,
+  "editor.rulers": [88],
+  "editor.tabSize": 2,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.eol": "\n",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "explorer.confirmDelete": false,
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.tabSize": 4
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  },
+  "python.terminal.activateEnvironment": true,
+  "ruff.organizeImports": true
+}
