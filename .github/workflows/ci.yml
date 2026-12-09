@@ -23,18 +23,20 @@ jobs:
           uname -a
           python3 --version
 
+      # The tools are unpacked outside the checkout, so the privacy scan only
+      # reads the repository and not the download's own files.
       - name: Install shellcheck
         run: |
-          curl -fsSLO https://github.com/koalaman/shellcheck/releases/download/v0.10.0/shellcheck-v0.10.0.linux.x86_64.tar.xz
-          tar -xJf shellcheck-v0.10.0.linux.x86_64.tar.xz
-          sudo install -m 0755 shellcheck-v0.10.0/shellcheck /usr/local/bin/shellcheck
+          curl -fsSL -o /tmp/shellcheck.tar.xz https://github.com/koalaman/shellcheck/releases/download/v0.10.0/shellcheck-v0.10.0.linux.x86_64.tar.xz
+          tar -xJf /tmp/shellcheck.tar.xz -C /tmp
+          sudo install -m 0755 /tmp/shellcheck-v0.10.0/shellcheck /usr/local/bin/shellcheck
           shellcheck --version
 
       - name: Install gitleaks
         run: |
-          curl -fsSLO https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
-          tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
-          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+          curl -fsSL -o /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
           gitleaks version
 
       - name: Run the tests
