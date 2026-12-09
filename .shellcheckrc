@@ -1,0 +1,5 @@
+# shellcheck settings for this repository.
+# Source directives such as "# shellcheck source=lib/common.sh" are resolved
+# from the folder of the script that holds them.
+external-sources=true
+source-path=SCRIPTDIR
