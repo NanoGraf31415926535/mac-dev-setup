@@ -68,8 +68,10 @@ else
   fail "a profile or preset is not valid"
 fi
 
+# plutil -lint reads property lists only. The profiles are JSON, and the
+# python check above already reads them, so plutil checks the presets.
 if [[ "$(uname -s)" == "Darwin" ]]; then
-  for file in iterm2/dynamic-profiles/*.json iterm2/colors/*.itermcolors; do
+  for file in iterm2/colors/*.itermcolors; do
     if plutil -lint "$file" >/dev/null; then
       pass "plutil accepts $file"
     else
