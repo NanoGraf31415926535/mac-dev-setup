@@ -1,0 +1,17 @@
+{
+  "Profiles": [
+    {
+      "Name": "mac-dev-setup Base",
+      "Guid": "6f1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+      "Tags": [
+        "mac-dev-setup"
+      ],
+      "Unlimited Scrollback": true,
+      "Silence Bell": true,
+      "Visual Bell": false,
+      "Blur": false,
+      "Transparency": 0,
+      "Use Non-ASCII Font": false
+    }
+  ]
+}
