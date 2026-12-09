@@ -8,9 +8,45 @@ permissions:
   contents: read
 
 jobs:
-  tests:
+  linux:
+    name: Tests on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Show the runner versions
+        run: |
+          uname -a
+          python3 --version
+
+      - name: Install shellcheck
+        run: |
+          curl -fsSLO https://github.com/koalaman/shellcheck/releases/download/v0.10.0/shellcheck-v0.10.0.linux.x86_64.tar.xz
+          tar -xJf shellcheck-v0.10.0.linux.x86_64.tar.xz
+          sudo install -m 0755 shellcheck-v0.10.0/shellcheck /usr/local/bin/shellcheck
+          shellcheck --version
+
+      - name: Install gitleaks
+        run: |
+          curl -fsSLO https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Run the tests
+        run: ./scripts/run-all-tests.sh
+
+      - name: Scan for secrets
+        run: gitleaks detect --source . --redact --no-banner --verbose
+
+  macos:
     name: Tests on macOS
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -21,22 +57,7 @@ jobs:
           uname -m
 
       - name: Install test tools
-        run: brew install shellcheck
+        run: brew install shellcheck gitleaks
 
       - name: Run the tests
         run: ./scripts/run-all-tests.sh
-
-  secrets:
-    name: Secret scan
-    runs-on: macos-latest
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Install gitleaks
-        run: brew install gitleaks
-
-      - name: Scan for secrets
-        run: gitleaks detect --source . --redact --no-banner --verbose
